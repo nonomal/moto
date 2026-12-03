@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "scanner_version": "v1.7.0",
+  "dependencies": [
+    {
+      "id": "utls",
+      "module": "github.com/refraction-networking/utls",
+      "version": "v1.8.3-0.20261006222701-ff1b50fbbe9a",
+      "replacement": {
+        "module": "github.com/cppla/utls",
+        "version": "v0.0.0-20261202033727-da5aefc8cfac"
+      },
+      "advisory": {
+        "module": "github.com/refraction-networking/utls",
+        "version": "v1.8.3-0.20261006222701-ff1b50fbbe9a"
+      }
+    },
+    {
+      "id": "quic",
+      "module": "github.com/apernet/quic-go",
+      "version": "v0.63.1-0.20261004180939-a10df75c260c",
+      "replacement": {
+        "module": "github.com/cppla/quic-go",
+        "version": "v0.63.1-0.20261202035753-043c58c83808"
+      },
+      "advisory": {
+        "module": "github.com/quic-go/quic-go",
+        "version": "v0.63.0"
+      }
+    },
+    {
+      "id": "xnet",
+      "module": "golang.org/x/net",
+      "version": "v0.62.0",
+      "advisory": {
+        "module": "golang.org/x/net",
+        "version": "v0.62.0"
+      },
+      "copied_source": {
+        "version": "v0.62.0",
+        "archive_sha256": "50e869800f4921e910eb6550369f937c7187d130a7f7f78a26ef9b589a7071a6"
+      }
+    }
+  ]
+}

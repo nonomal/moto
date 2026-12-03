@@ -1,74 +1,240 @@
 {
   "log": {
-    "level": "debug",
-    "path": "./moto.log",
-    "version": "1.0.1",
-    "date": "2024-07-23"
+    "level": "error",
+    "path": "./moto.log"
+  },
+  "metrics": {
+    "enabled": true,
+    "listen": "127.0.0.1:9090"
   },
   "rules": [
     {
       "name": "正常模式",
-      "listen": ":81",
+      "listen": "127.0.0.1:9001",
       "mode": "normal",
       "prewarm": false,
-      "timeout": 60000,
+      "timeout": 1000,
+      "healthCheck": {
+        "type": "tcp",
+        "interval": 10000,
+        "timeout": 2000,
+        "failureThreshold": 3,
+        "successThreshold": 2
+      },
+      "allowlist": ["127.0.0.0/8", "::1/128"],
+      "maxConnections": 4096,
+      "maxConnectionsPerIP": 1024,
       "blacklist": null,
       "targets": [
         {
-          "address": "www.baidu.com:80"
+          "address": "183.2.172.177:80"
         },
         {
-          "address": "www.baidu.com:80"
+          "address": "180.101.51.73:80"
         }
       ]
     },
     {
       "name": "正则模式",
-      "listen": ":82",
+      "listen": "127.0.0.1:9002",
       "mode": "regex",
       "prewarm": false,
-      "timeout": 60000,
+      "timeout": 1000,
+      "healthCheck": {
+        "type": "tcp",
+        "interval": 10000,
+        "timeout": 2000,
+        "failureThreshold": 3,
+        "successThreshold": 2
+      },
+      "allowlist": ["127.0.0.0/8", "::1/128"],
+      "maxConnections": 4096,
+      "maxConnectionsPerIP": 1024,
       "blacklist": null,
       "targets": [
         {
-          "regexp": "^(GET|POST|HEAD|DELETE|PUT|CONNECT|OPTIONS|TRACE)",
-          "address": "www.baidu.com:80"
+          "regexp": "^(GET|POST|HEAD|DELETE|PUT|PATCH|CONNECT|OPTIONS|TRACE) ",
+          "address": "183.2.172.177:80"
         },
         {
-          "regexp": "^SSH",
-          "address": "www.baidu.com:22"
+          "regexp": "^(GET|POST|HEAD|DELETE|PUT|PATCH|CONNECT|OPTIONS|TRACE) ",
+          "address": "180.101.51.73:80"
         }
       ]
     },
     {
       "name": "智能加速",
-      "listen": ":83",
+      "listen": "127.0.0.1:9003",
       "mode": "boost",
-      "prewarm": true,
-      "timeout": 60000,
+      "prewarm": false,
+      "timeout": 2000,
+      "hedge": {
+        "minDelay": 25,
+        "maxDelay": 250
+      },
+      "healthCheck": {
+        "type": "tcp",
+        "interval": 10000,
+        "timeout": 2000,
+        "failureThreshold": 3,
+        "successThreshold": 2
+      },
+      "allowlist": ["127.0.0.0/8", "::1/128"],
+      "maxConnections": 4096,
+      "maxConnectionsPerIP": 1024,
       "blacklist": null,
       "targets": [
         {
-          "address": "www.baidu.com:80"
+          "address": "84.17.57.26:80"
         },
         {
-          "address": "www.baidu.com:80"
+          "address": "156.146.44.90:80"
         }
       ]
     },
     {
       "name": "轮询模式",
-      "listen": ":84",
+      "listen": "127.0.0.1:9004",
       "mode": "roundrobin",
-      "prewarm": true,
-      "timeout": 60000,
+      "prewarm": false,
+      "timeout": 2000,
+      "healthCheck": {
+        "type": "tcp",
+        "interval": 10000,
+        "timeout": 2000,
+        "failureThreshold": 3,
+        "successThreshold": 2
+      },
+      "allowlist": ["127.0.0.0/8", "::1/128"],
+      "maxConnections": 4096,
+      "maxConnectionsPerIP": 1024,
       "blacklist": null,
       "targets": [
         {
-          "address": "www.baidu.com:80"
+          "address": "84.17.57.26:80"
         },
         {
-          "address": "www.baidu.com:80"
+          "address": "156.146.44.90:80"
+        }
+      ]
+    },
+    {
+      "name": "SOCKS5 to H3/H2",
+      "listen": "127.0.0.1:9005",
+      "mode": "boost",
+      "protocol": "socks5",
+      "prewarm": false,
+      "timeout": 2000,
+      "hedge": {
+        "minDelay": 25,
+        "maxDelay": 250
+      },
+      "healthCheck": {
+        "type": "tcp",
+        "interval": 10000,
+        "timeout": 2000,
+        "failureThreshold": 3,
+        "successThreshold": 2
+      },
+      "allowlist": ["127.0.0.0/8", "::1/128"],
+      "maxConnections": 4096,
+      "maxConnectionsPerIP": 1024,
+      "blacklist": null,
+      "targets": [
+        {
+          "address": "proxy-a.example.com:443",
+          "connectProxy": {
+            "protocols": ["h3", "h2"],
+            "serverName": "proxy-a.example.com",
+            "basicAuth": {
+              "username": "CHANGE_ME_USERNAME",
+              "password": "CHANGE_ME_PASSWORD"
+            }
+          }
+        },
+        {
+          "address": "proxy-b.example.com:443",
+          "connectProxy": {
+            "protocols": ["h3", "h2"],
+            "serverName": "proxy-b.example.com",
+            "basicAuth": {
+              "username": "CHANGE_ME_USERNAME",
+              "password": "CHANGE_ME_PASSWORD"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "HTTP to H3/H2",
+      "listen": "127.0.0.1:9006",
+      "mode": "boost",
+      "protocol": "http",
+      "prewarm": false,
+      "timeout": 2000,
+      "hedge": {
+        "minDelay": 25,
+        "maxDelay": 250
+      },
+      "healthCheck": {
+        "type": "tcp",
+        "interval": 10000,
+        "timeout": 2000,
+        "failureThreshold": 3,
+        "successThreshold": 2
+      },
+      "allowlist": ["127.0.0.0/8", "::1/128"],
+      "maxConnections": 4096,
+      "maxConnectionsPerIP": 1024,
+      "blacklist": null,
+      "targets": [
+        {
+          "address": "proxy-a.example.com:443",
+          "connectProxy": {
+            "protocols": ["h3", "h2"],
+            "serverName": "proxy-a.example.com",
+            "basicAuth": {
+              "username": "CHANGE_ME_USERNAME",
+              "password": "CHANGE_ME_PASSWORD"
+            }
+          }
+        },
+        {
+          "address": "proxy-b.example.com:443",
+          "connectProxy": {
+            "protocols": ["h3", "h2"],
+            "serverName": "proxy-b.example.com",
+            "basicAuth": {
+              "username": "CHANGE_ME_USERNAME",
+              "password": "CHANGE_ME_PASSWORD"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TLS SNI/ALPN 分流示例",
+      "listen": "127.0.0.1:9007",
+      "protocol": "tcp",
+      "mode": "tls",
+      "prewarm": false,
+      "timeout": 2000,
+      "allowlist": ["127.0.0.0/8", "::1/128"],
+      "maxConnections": 4096,
+      "maxConnectionsPerIP": 1024,
+      "blacklist": null,
+      "targets": [
+        {
+          "address": "127.0.0.1:9443",
+          "serverNames": ["api.example.com"],
+          "alpn": ["h2", "http/1.1"]
+        },
+        {
+          "address": "127.0.0.1:9444",
+          "serverNames": ["*.example.com"]
+        },
+        {
+          "address": "127.0.0.1:9445"
         }
       ]
     }

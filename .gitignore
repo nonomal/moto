@@ -23,5 +23,10 @@
 # go build
 go_build_run_go
 moto
+/bin/
 # moto log
 moto.log
+
+# Local protocol integration fixtures
+/test/native_proxy/
+/output/playwright/

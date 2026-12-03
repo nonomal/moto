@@ -1,19 +1,28 @@
 module moto
 
-go 1.21
+go 1.27.4
+
+// QUIC ClientHello lifecycle compatibility and the Go 1.27.2 TLS security backport.
+replace github.com/refraction-networking/utls => github.com/cppla/utls v0.0.0-20261202033727-da5aefc8cfac
+
+// Preserve QUIC CRYPTO offsets and buffer ownership across HelloRetryRequest.
+// Session resumption remains disabled in Moto's production transports.
+replace github.com/apernet/quic-go => github.com/cppla/quic-go v0.63.1-0.20261202035753-043c58c83808
 
 require (
-	github.com/natefinch/lumberjack v2.0.0+incompatible
-	go.uber.org/zap v1.17.0
+	github.com/apernet/quic-go v0.63.1-0.20261004180939-a10df75c260c
+	github.com/refraction-networking/utls v1.8.3-0.20261006222701-ff1b50fbbe9a
+	go.uber.org/zap v1.28.0
+	golang.org/x/net v0.62.0
+	gopkg.in/natefinch/lumberjack.v2 v2.2.1
 )
 
 require (
-	github.com/BurntSushi/toml v0.3.1 // indirect
-	github.com/pkg/errors v0.9.1 // indirect
-	github.com/stretchr/testify v1.7.1 // indirect
-	go.uber.org/atomic v1.7.0 // indirect
-	go.uber.org/multierr v1.6.0 // indirect
-	gopkg.in/natefinch/lumberjack.v2 v2.0.0 // indirect
-	gopkg.in/yaml.v2 v2.4.0 // indirect
-	gopkg.in/yaml.v3 v3.0.1 // indirect
+	github.com/klauspost/compress v1.20.2 // indirect
+	github.com/molecule-man/go-brrr v1.2.0 // indirect
+	github.com/quic-go/qpack v0.6.0 // indirect
+	go.uber.org/multierr v1.10.0 // indirect
+	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/text v0.43.0 // indirect
 )
